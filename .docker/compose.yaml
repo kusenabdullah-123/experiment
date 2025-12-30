@@ -1,0 +1,21 @@
+name: experiment_kafka
+services:
+  dev:
+    container_name: experiment_kafka
+    image: mochrira/dev:latest-dev
+    build: .
+    volumes: 
+      - ../:/workspace
+    environment:
+      - NG_INSTALL=NO
+      - NG_VERSION=17
+    networks:
+      - database
+      - environment
+
+networks:
+  database:
+    external: true
+
+  environment:
+    external: true

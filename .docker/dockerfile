@@ -1,0 +1,25 @@
+FROM mochrira/dev:latest
+
+# Naikkan privilege saat build
+USER root
+
+# Dependency sistem
+RUN apk add --no-cache \
+    librdkafka \
+    librdkafka-dev \
+    autoconf \
+    gcc \
+    g++ \
+    make \
+    redis
+
+# Install Kafka extension
+RUN pecl install rdkafka \
+ && echo "extension=rdkafka.so" > /usr/local/etc/php/conf.d/50-rdkafka.ini
+
+# Install Redis PHP extension (phpredis)
+RUN pecl install redis \
+ && echo "extension=redis.so" > /usr/local/etc/php/conf.d/20-redis.ini
+
+# Turunkan kembali ke user normal
+USER devuser
